@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Herramienta gratuita y de código abierto para crear cotizaciones comerciales.">
+  <title>OpenSales Automation</title>
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <header class="top">
+    <div><span class="mark">OS</span><div><h1>OpenSales</h1><p>Generador de cotizaciones · Open Source</p></div></div>
+    <button id="newQuote" class="secondary">Nueva cotización</button>
+  </header>
+  <main>
+    <section class="panel">
+      <h2>Datos de la cotización</h2>
+      <div class="grid">
+        <label>Empresa / vendedor<input id="seller" placeholder="Nombre de tu empresa"></label>
+        <label>RUT / ID empresa<input id="sellerId" placeholder="RUT o identificación"></label>
+        <label>Cliente<input id="customer" placeholder="Nombre del cliente"></label>
+        <label>Correo del cliente<input id="email" type="email" placeholder="correo@empresa.cl"></label>
+        <label>N.º de cotización<input id="quoteNumber" value="COT-0001"></label>
+        <label>Fecha<input id="date" type="date"></label>
+        <label>Validez (días)<input id="validity" type="number" min="1" value="15"></label>
+        <label>Moneda<select id="currency"><option value="CLP">CLP ($)</option><option value="USD">USD (US$)</option><option value="EUR">EUR (€)</option></select></label>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><h2>Productos y servicios</h2><button id="addItem">+ Agregar ítem</button></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Descripción</th><th>Cantidad</th><th>Precio unitario</th><th>Descuento %</th><th>Total</th><th></th></tr></thead>
+        <tbody id="items"></tbody>
+      </table></div>
+      <div class="totals">
+        <label>Descuento global %<input id="globalDiscount" type="number" min="0" max="100" value="0"></label>
+        <label>IVA %<input id="taxRate" type="number" min="0" max="100" value="19"></label>
+        <div class="summary">
+          <p>Subtotal <strong id="subtotal">$0</strong></p>
+          <p>Descuentos <strong id="discountTotal">$0</strong></p>
+          <p>IVA <strong id="taxTotal">$0</strong></p>
+          <p class="grand">Total <strong id="grandTotal">$0</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Condiciones y notas</h2>
+      <label>Condiciones comerciales<textarea id="terms" rows="3" placeholder="Plazo de entrega, forma de pago, garantía..."></textarea></label>
+      <label>Notas adicionales<textarea id="notes" rows="2" placeholder="Información adicional para el cliente"></textarea></label>
+    </section>
+
+    <div class="actions">
+      <button id="save" class="secondary">Guardar en este dispositivo</button>
+      <button id="exportCsv" class="secondary">Exportar CSV</button>
+      <button id="print">Imprimir / Guardar PDF</button>
+    </div>
+    <p class="privacy">Los datos se guardan únicamente en este navegador. No se envían a ningún servidor.</p>
+  </main>
+  <script src="src/app.js"></script>
+</body>
+</html>
